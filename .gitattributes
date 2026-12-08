@@ -1,0 +1,4 @@
+# Preserve the bytes of source files and manifests checked by SHA-256.
+* -text
+*.sh text eol=lf
+README.md text eol=lf

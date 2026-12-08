@@ -1,0 +1,17 @@
+.git
+.gitignore
+.gitattributes
+.venv
+.env
+README.md
+seas-patches
+data
+workspace
+runs
+delivery
+outputs
+*.tar
+*.tar.gz
+*.zip
+**/__pycache__
+**/*.pyc

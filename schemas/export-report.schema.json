@@ -1,0 +1,193 @@
+{
+  "$defs": {
+    "ExportInput": {
+      "additionalProperties": true,
+      "properties": {
+        "color": {
+          "default": "RGB",
+          "enum": [
+            "RGB",
+            "BGR",
+            "GRAY"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "dtype": {
+          "default": "float32",
+          "title": "Dtype",
+          "type": "string"
+        },
+        "layout": {
+          "default": "NCHW",
+          "enum": [
+            "NCHW",
+            "NHWC"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "normalize": {
+          "default": "0-1",
+          "description": "如 0-1、mean/std 说明",
+          "title": "Normalize",
+          "type": "string"
+        },
+        "resize": {
+          "default": "letterbox",
+          "enum": [
+            "letterbox",
+            "stretch"
+          ],
+          "title": "Resize",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Shape",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "shape"
+      ],
+      "title": "ExportInput",
+      "type": "object"
+    },
+    "TensorSignature": {
+      "additionalProperties": true,
+      "properties": {
+        "dtype": {
+          "default": "float32",
+          "title": "Dtype",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "title": "Shape",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "shape"
+      ],
+      "title": "TensorSignature",
+      "type": "object"
+    }
+  },
+  "$id": "urn:fac-det:algorithm-contract:1:export-report",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "``<artifact stem>.export.json`` — beside the exported artifact.\n\n``parity`` is the image's own comparison against its checkpoint. The verdict\nthe platform shows comes from its consistency check (R129), not from here.",
+  "properties": {
+    "format": {
+      "enum": [
+        "onnx",
+        "tensorrt",
+        "openvino"
+      ],
+      "title": "Format",
+      "type": "string"
+    },
+    "imgsz": {
+      "title": "Imgsz",
+      "type": "integer"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/ExportInput"
+      },
+      "minItems": 1,
+      "title": "Inputs",
+      "type": "array"
+    },
+    "opset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Opset"
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/TensorSignature"
+      },
+      "minItems": 1,
+      "title": "Outputs",
+      "type": "array"
+    },
+    "parity": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Parity",
+      "type": "object"
+    },
+    "precision": {
+      "default": "fp32",
+      "enum": [
+        "fp32",
+        "fp16",
+        "int8"
+      ],
+      "title": "Precision",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "succeeded",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "format",
+    "imgsz",
+    "inputs",
+    "outputs"
+  ],
+  "title": "导出报告 <名>.export.json",
+  "type": "object"
+}

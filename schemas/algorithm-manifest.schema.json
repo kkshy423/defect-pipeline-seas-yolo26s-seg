@@ -1,0 +1,722 @@
+{
+  "$defs": {
+    "ManifestAlgorithm": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "id": {
+          "description": "算法 ID：小写字母、数字、连字符",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,62}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "name": {
+          "description": "显示名称",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "vendor": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vendor"
+        },
+        "version": {
+          "description": "语义化版本，如 1.2.0",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "name"
+      ],
+      "title": "ManifestAlgorithm",
+      "type": "object"
+    },
+    "ManifestArtifacts": {
+      "additionalProperties": false,
+      "properties": {
+        "base_weights": {
+          "items": {
+            "$ref": "#/$defs/ManifestBaseWeight"
+          },
+          "maxItems": 32,
+          "title": "Base Weights",
+          "type": "array"
+        },
+        "checkpoint_format": {
+          "pattern": "^[a-z0-9]{1,16}$",
+          "title": "Checkpoint Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "checkpoint_format"
+      ],
+      "title": "ManifestArtifacts",
+      "type": "object"
+    },
+    "ManifestAugmentOp": {
+      "additionalProperties": false,
+      "properties": {
+        "params": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "supported": {
+          "default": true,
+          "title": "Supported",
+          "type": "boolean"
+        }
+      },
+      "title": "ManifestAugmentOp",
+      "type": "object"
+    },
+    "ManifestAugmentation": {
+      "additionalProperties": false,
+      "properties": {
+        "applied_by": {
+          "const": "image",
+          "title": "Applied By",
+          "type": "string"
+        },
+        "ops": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ManifestAugmentOp"
+          },
+          "title": "Ops",
+          "type": "object"
+        }
+      },
+      "required": [
+        "applied_by"
+      ],
+      "title": "ManifestAugmentation",
+      "type": "object"
+    },
+    "ManifestBaseWeight": {
+      "additionalProperties": false,
+      "properties": {
+        "arch": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Arch",
+          "type": "string"
+        },
+        "path": {
+          "description": "镜像内绝对路径",
+          "pattern": "^/[\\x20-\\x7e]{1,400}$",
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "arch",
+        "path",
+        "sha256"
+      ],
+      "title": "ManifestBaseWeight",
+      "type": "object"
+    },
+    "ManifestCommands": {
+      "additionalProperties": false,
+      "properties": {
+        "calibrate": {
+          "default": false,
+          "title": "Calibrate",
+          "type": "boolean"
+        },
+        "describe": {
+          "title": "Describe",
+          "type": "boolean"
+        },
+        "evaluate": {
+          "default": false,
+          "title": "Evaluate",
+          "type": "boolean"
+        },
+        "export": {
+          "default": false,
+          "title": "Export",
+          "type": "boolean"
+        },
+        "predict": {
+          "default": false,
+          "title": "Predict",
+          "type": "boolean"
+        },
+        "selfcheck": {
+          "title": "Selfcheck",
+          "type": "boolean"
+        },
+        "train": {
+          "title": "Train",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "selfcheck",
+        "describe",
+        "train"
+      ],
+      "title": "ManifestCommands",
+      "type": "object"
+    },
+    "ManifestData": {
+      "additionalProperties": false,
+      "properties": {
+        "class_modes": {
+          "items": {
+            "enum": [
+              "binary",
+              "multiclass"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Class Modes",
+          "type": "array"
+        },
+        "formats": {
+          "items": {
+            "enum": [
+              "fd-manifest-v1",
+              "yolo-txt"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Formats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "formats",
+        "class_modes"
+      ],
+      "title": "ManifestData",
+      "type": "object"
+    },
+    "ManifestExport": {
+      "additionalProperties": false,
+      "properties": {
+        "default_opset": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 11,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Default Opset"
+        },
+        "formats": {
+          "items": {
+            "enum": [
+              "onnx",
+              "tensorrt",
+              "openvino"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Formats",
+          "type": "array"
+        },
+        "optimizations": {
+          "items": {
+            "enum": [
+              "dynamic_shape",
+              "graph_optimization"
+            ],
+            "type": "string"
+          },
+          "title": "Optimizations",
+          "type": "array"
+        },
+        "output_layout": {
+          "anyOf": [
+            {
+              "enum": [
+                "fd-detections-v1",
+                "fd-class-maps-v1",
+                "fd-image-score-v1"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "标准输出布局（声明后版本标定即可部署）",
+          "title": "Output Layout"
+        },
+        "precisions": {
+          "default": [
+            "fp32"
+          ],
+          "items": {
+            "enum": [
+              "fp32",
+              "fp16",
+              "int8"
+            ],
+            "type": "string"
+          },
+          "title": "Precisions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "formats"
+      ],
+      "title": "ManifestExport",
+      "type": "object"
+    },
+    "ManifestGpu": {
+      "additionalProperties": false,
+      "properties": {
+        "min_memory_mb": {
+          "anyOf": [
+            {
+              "maximum": 1048576,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Memory Mb"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "required"
+      ],
+      "title": "ManifestGpu",
+      "type": "object"
+    },
+    "ManifestHyperparameters": {
+      "additionalProperties": false,
+      "properties": {
+        "presets": {
+          "items": {
+            "$ref": "#/$defs/ManifestPreset"
+          },
+          "maxItems": 16,
+          "title": "Presets",
+          "type": "array"
+        },
+        "schema": {
+          "additionalProperties": true,
+          "title": "Schema",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema"
+      ],
+      "title": "ManifestHyperparameters",
+      "type": "object"
+    },
+    "ManifestImage": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "sha256:<64 位十六进制>",
+          "title": "Digest"
+        },
+        "entrypoint": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "镜像 ENTRYPOINT 不是子命令分发器时声明",
+          "title": "Entrypoint"
+        },
+        "platform": {
+          "default": "linux/amd64",
+          "enum": [
+            "linux/amd64",
+            "linux/arm64"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
+        "reference": {
+          "description": "镜像引用；须带固定标签或摘要",
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference"
+      ],
+      "title": "ManifestImage",
+      "type": "object"
+    },
+    "ManifestInference": {
+      "additionalProperties": false,
+      "properties": {
+        "geometry_types": {
+          "items": {
+            "enum": [
+              "bbox",
+              "polygon",
+              "mask"
+            ],
+            "type": "string"
+          },
+          "title": "Geometry Types",
+          "type": "array"
+        },
+        "image_level_decision": {
+          "default": false,
+          "title": "Image Level Decision",
+          "type": "boolean"
+        },
+        "requires_calibration": {
+          "default": false,
+          "title": "Requires Calibration",
+          "type": "boolean"
+        }
+      },
+      "title": "ManifestInference",
+      "type": "object"
+    },
+    "ManifestMetrics": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "min",
+            "max"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "primary": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Primary",
+          "type": "string"
+        },
+        "reported": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Reported",
+          "type": "array"
+        }
+      },
+      "required": [
+        "primary",
+        "mode",
+        "reported"
+      ],
+      "title": "ManifestMetrics",
+      "type": "object"
+    },
+    "ManifestPreset": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "additionalProperties": true,
+          "title": "Config",
+          "type": "object"
+        },
+        "key": {
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 50,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "title": "ManifestPreset",
+      "type": "object"
+    },
+    "ManifestResources": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu_cores": {
+          "anyOf": [
+            {
+              "maximum": 256,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpu Cores"
+        },
+        "gpu": {
+          "$ref": "#/$defs/ManifestGpu"
+        },
+        "memory_mb": {
+          "anyOf": [
+            {
+              "maximum": 4194304,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory Mb"
+        },
+        "shm_size": {
+          "default": "2g",
+          "pattern": "^[1-9][0-9]{0,2}[mg]$",
+          "title": "Shm Size",
+          "type": "string"
+        }
+      },
+      "required": [
+        "gpu"
+      ],
+      "title": "ManifestResources",
+      "type": "object"
+    },
+    "ManifestSecurity": {
+      "additionalProperties": false,
+      "properties": {
+        "network_none": {
+          "title": "Network None",
+          "type": "boolean"
+        },
+        "no_embedded_credentials": {
+          "title": "No Embedded Credentials",
+          "type": "boolean"
+        },
+        "non_root": {
+          "title": "Non Root",
+          "type": "boolean"
+        },
+        "read_only_dataset": {
+          "title": "Read Only Dataset",
+          "type": "boolean"
+        },
+        "writes_only_workspace": {
+          "title": "Writes Only Workspace",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "network_none",
+        "non_root",
+        "read_only_dataset",
+        "writes_only_workspace",
+        "no_embedded_credentials"
+      ],
+      "title": "ManifestSecurity",
+      "type": "object"
+    }
+  },
+  "$id": "urn:fac-det:algorithm-contract:1:algorithm-manifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "``/opt/fac-det/algorithm.json`` — what an algorithm image declares about itself.",
+  "properties": {
+    "algorithm": {
+      "$ref": "#/$defs/ManifestAlgorithm"
+    },
+    "annotation_types": {
+      "items": {
+        "enum": [
+          "bbox",
+          "polygon",
+          "mask",
+          "image_label"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Annotation Types",
+      "type": "array"
+    },
+    "artifacts": {
+      "$ref": "#/$defs/ManifestArtifacts"
+    },
+    "augmentation": {
+      "$ref": "#/$defs/ManifestAugmentation"
+    },
+    "commands": {
+      "$ref": "#/$defs/ManifestCommands"
+    },
+    "contract_version": {
+      "pattern": "^\\d+\\.\\d+$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/ManifestData"
+    },
+    "export": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ManifestExport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "hyperparameters": {
+      "$ref": "#/$defs/ManifestHyperparameters"
+    },
+    "image": {
+      "$ref": "#/$defs/ManifestImage"
+    },
+    "inference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ManifestInference"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "manifest_version": {
+      "const": 1,
+      "title": "Manifest Version",
+      "type": "integer"
+    },
+    "metrics": {
+      "$ref": "#/$defs/ManifestMetrics"
+    },
+    "resources": {
+      "$ref": "#/$defs/ManifestResources"
+    },
+    "security": {
+      "$ref": "#/$defs/ManifestSecurity"
+    },
+    "task_types": {
+      "items": {
+        "enum": [
+          "classification",
+          "detection",
+          "instance_segmentation",
+          "semantic_segmentation"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Task Types",
+      "type": "array"
+    }
+  },
+  "required": [
+    "manifest_version",
+    "contract_version",
+    "algorithm",
+    "image",
+    "task_types",
+    "annotation_types",
+    "commands",
+    "data",
+    "hyperparameters",
+    "augmentation",
+    "metrics",
+    "artifacts",
+    "resources",
+    "security"
+  ],
+  "title": "接入清单 algorithm.json",
+  "type": "object"
+}

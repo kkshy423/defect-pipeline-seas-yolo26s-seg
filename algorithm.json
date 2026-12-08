@@ -1,0 +1,256 @@
+{
+  "manifest_version": 1,
+  "contract_version": "1.0",
+  "algorithm": {
+    "id": "defect-pipeline-seas-yolo26s-seg",
+    "version": "1.0.0",
+    "name": "SeaS 增强 YOLO26s-seg",
+    "description": "球塞底面实例分割。从已复核真实训练快照生成一次 SeaS 事件，将通过面积和配额的合成图加入 YOLO 训练。默认仅运行基础 YOLO。"
+  },
+  "image": {
+    "reference": "facdet/defect-pipeline-seas-yolo26s-seg:1.0.0",
+    "platform": "linux/amd64"
+  },
+  "task_types": [
+    "instance_segmentation"
+  ],
+  "annotation_types": [
+    "polygon",
+    "mask"
+  ],
+  "commands": {
+    "describe": true,
+    "selfcheck": true,
+    "train": true,
+    "evaluate": true,
+    "calibrate": true,
+    "predict": true,
+    "export": false
+  },
+  "data": {
+    "formats": [
+      "fd-manifest-v1"
+    ],
+    "class_modes": [
+      "binary"
+    ]
+  },
+  "hyperparameters": {
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "epochs": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "固定 YOLO 轮数，输出末轮 last.pt"
+        },
+        "imgsz": {
+          "type": "integer",
+          "default": 320,
+          "minimum": 64,
+          "maximum": 1536,
+          "multipleOf": 32,
+          "description": "YOLO 输入尺寸"
+        },
+        "batch": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 16,
+          "description": "YOLO 批大小"
+        },
+        "workers": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 8,
+          "description": "数据加载进程数"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 42,
+          "minimum": 0,
+          "maximum": 4294967295,
+          "description": "生成与训练种子"
+        },
+        "lr0": {
+          "type": "number",
+          "default": 0.01,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "基础学习率，自动优化器可接管"
+        },
+        "optimizer": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "SGD",
+            "AdamW"
+          ],
+          "description": "Ultralytics 优化器"
+        },
+        "copy_paste": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "显式设置 YOLO 实例复制粘贴概率"
+        },
+        "seas_mode": {
+          "type": "string",
+          "default": "disabled",
+          "enum": [
+            "disabled",
+            "smoke",
+            "formal"
+          ],
+          "description": "disabled 仅 YOLO。smoke 运行 2+2 步生成，formal 运行原 800+800 步"
+        },
+        "seas_reviewed_snapshot": {
+          "type": "boolean",
+          "default": false,
+          "description": "开启生成前，确认 train 来自真实已复核样本，排除了既有合成图和伪 OK"
+        }
+      }
+    },
+    "presets": [
+      {
+        "key": "standard",
+        "label": "协议自检 / 仅 YOLO",
+        "config": {}
+      },
+      {
+        "key": "seas-smoke",
+        "label": "SeaS 短测 + YOLO",
+        "config": {
+          "seas_mode": "smoke",
+          "epochs": 1,
+          "imgsz": 640
+        }
+      },
+      {
+        "key": "seas-formal",
+        "label": "SeaS 正式 + YOLO",
+        "config": {
+          "seas_mode": "formal",
+          "epochs": 100,
+          "imgsz": 1024,
+          "batch": 4,
+          "copy_paste": 0.3
+        }
+      }
+    ]
+  },
+  "augmentation": {
+    "applied_by": "image",
+    "ops": {
+      "hflip": {
+        "supported": true,
+        "params": {
+          "p": {
+            "type": "number",
+            "default": 0.5,
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "scale": {
+        "supported": true,
+        "params": {
+          "min": {
+            "type": "number",
+            "default": 0.5,
+            "minimum": 0.1,
+            "maximum": 1
+          },
+          "max": {
+            "type": "number",
+            "default": 1.5,
+            "minimum": 1,
+            "maximum": 1.9
+          }
+        }
+      },
+      "hsv": {
+        "supported": true,
+        "params": {
+          "h": {
+            "type": "number",
+            "default": 0.015,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "s": {
+            "type": "number",
+            "default": 0.7,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "v": {
+            "type": "number",
+            "default": 0.4,
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "mosaic": {
+        "supported": true,
+        "params": {
+          "p": {
+            "type": "number",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  },
+  "metrics": {
+    "primary": "val/loss",
+    "mode": "min",
+    "reported": [
+      "train/loss",
+      "val/loss",
+      "mAP50",
+      "mAP50-95"
+    ]
+  },
+  "artifacts": {
+    "checkpoint_format": "pt",
+    "base_weights": [
+      {
+        "arch": "yolo26s-seg",
+        "path": "/opt/fac-det/assets/models/yolo26s-seg.pt",
+        "sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4"
+      }
+    ]
+  },
+  "inference": {
+    "geometry_types": [
+      "polygon"
+    ],
+    "image_level_decision": true,
+    "requires_calibration": true
+  },
+  "resources": {
+    "gpu": {
+      "required": true,
+      "min_memory_mb": 24576
+    },
+    "shm_size": "4g"
+  },
+  "security": {
+    "network_none": true,
+    "non_root": true,
+    "read_only_dataset": true,
+    "writes_only_workspace": true,
+    "no_embedded_credentials": true
+  }
+}

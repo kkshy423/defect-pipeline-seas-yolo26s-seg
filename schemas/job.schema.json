@@ -1,0 +1,466 @@
+{
+  "$defs": {
+    "JobAugment": {
+      "additionalProperties": false,
+      "properties": {
+        "ops": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JobAugmentOp"
+          },
+          "title": "Ops",
+          "type": "object"
+        }
+      },
+      "title": "JobAugment",
+      "type": "object"
+    },
+    "JobAugmentOp": {
+      "additionalProperties": true,
+      "properties": {
+        "enabled": {
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "title": "JobAugmentOp",
+      "type": "object"
+    },
+    "JobClass": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "类别 ID，从 0 连续；255 保留为忽略",
+          "maximum": 254,
+          "minimum": 0,
+          "title": "Id",
+          "type": "integer"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "sources": {
+          "description": "合入该类的平台标签，仅供记录",
+          "items": {
+            "$ref": "#/$defs/JobClassSource"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "JobClass",
+      "type": "object"
+    },
+    "JobClassSource": {
+      "additionalProperties": false,
+      "properties": {
+        "label_definition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Definition Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "JobClassSource",
+      "type": "object"
+    },
+    "JobData": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "fd-manifest-v1",
+          "default": "fd-manifest-v1",
+          "title": "Format",
+          "type": "string"
+        },
+        "manifest": {
+          "default": "/workspace/data/manifest.json",
+          "title": "Manifest",
+          "type": "string"
+        },
+        "root": {
+          "default": "/workspace/data",
+          "title": "Root",
+          "type": "string"
+        },
+        "yolo_descriptor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "清单声明 yolo-txt 时为 /workspace/data/data.yaml",
+          "title": "Yolo Descriptor"
+        }
+      },
+      "title": "JobData",
+      "type": "object"
+    },
+    "JobExport": {
+      "additionalProperties": false,
+      "properties": {
+        "dynamic_shape": {
+          "default": false,
+          "title": "Dynamic Shape",
+          "type": "boolean"
+        },
+        "graph_optimization": {
+          "default": true,
+          "title": "Graph Optimization",
+          "type": "boolean"
+        },
+        "imgsz": {
+          "description": "版本的训练输入尺寸，由平台下发，不是用户选项",
+          "title": "Imgsz",
+          "type": "integer"
+        },
+        "opset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opset"
+        },
+        "output": {
+          "description": "产物的容器内路径",
+          "title": "Output",
+          "type": "string"
+        },
+        "precision": {
+          "default": "fp32",
+          "enum": [
+            "fp32",
+            "fp16",
+            "int8"
+          ],
+          "title": "Precision",
+          "type": "string"
+        },
+        "target_format": {
+          "enum": [
+            "onnx",
+            "tensorrt",
+            "openvino"
+          ],
+          "title": "Target Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_format",
+        "imgsz",
+        "output"
+      ],
+      "title": "JobExport",
+      "type": "object"
+    },
+    "JobImage": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        }
+      },
+      "required": [
+        "id",
+        "path"
+      ],
+      "title": "JobImage",
+      "type": "object"
+    },
+    "JobModel": {
+      "additionalProperties": false,
+      "properties": {
+        "arch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arch"
+        },
+        "from_scratch": {
+          "default": false,
+          "title": "From Scratch",
+          "type": "boolean"
+        },
+        "init_checkpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "起点权重的容器内路径",
+          "title": "Init Checkpoint"
+        }
+      },
+      "title": "JobModel",
+      "type": "object"
+    },
+    "JobOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "dir": {
+          "description": "本次子命令的输出目录（训练为 /workspace/run/job）",
+          "title": "Dir",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dir"
+      ],
+      "title": "JobOutput",
+      "type": "object"
+    }
+  },
+  "$id": "urn:fac-det:algorithm-contract:1:job",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "``/workspace/job.json`` — the only input a sub-command reads.",
+  "properties": {
+    "augment": {
+      "$ref": "#/$defs/JobAugment"
+    },
+    "checkpoint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "evaluate / calibrate / predict / export 的权重",
+      "title": "Checkpoint"
+    },
+    "class_mode": {
+      "default": "binary",
+      "enum": [
+        "binary",
+        "multiclass"
+      ],
+      "title": "Class Mode",
+      "type": "string"
+    },
+    "classes": {
+      "items": {
+        "$ref": "#/$defs/JobClass"
+      },
+      "title": "Classes",
+      "type": "array"
+    },
+    "command": {
+      "enum": [
+        "selfcheck",
+        "describe",
+        "train",
+        "evaluate",
+        "calibrate",
+        "predict",
+        "export"
+      ],
+      "title": "Command",
+      "type": "string"
+    },
+    "contract_version": {
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "data": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JobData"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "device": {
+      "default": "cpu",
+      "pattern": "^(cpu|[0-9]+)$",
+      "title": "Device",
+      "type": "string"
+    },
+    "export": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JobExport"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "images": {
+      "items": {
+        "$ref": "#/$defs/JobImage"
+      },
+      "title": "Images",
+      "type": "array"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JobModel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "output": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JobOutput"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "split": {
+      "anyOf": [
+        {
+          "enum": [
+            "train",
+            "val",
+            "calibration",
+            "test"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Split"
+    },
+    "task_type": {
+      "anyOf": [
+        {
+          "enum": [
+            "classification",
+            "detection",
+            "instance_segmentation",
+            "semantic_segmentation"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Task Type"
+    },
+    "thresholds": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Thresholds"
+    },
+    "train": {
+      "additionalProperties": true,
+      "description": "完整的训练参数（已合并默认值）",
+      "title": "Train",
+      "type": "object"
+    }
+  },
+  "required": [
+    "contract_version",
+    "command",
+    "run_id"
+  ],
+  "title": "任务文件 /workspace/job.json",
+  "type": "object"
+}

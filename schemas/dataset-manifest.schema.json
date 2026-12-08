@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "DatasetObject": {
+      "additionalProperties": false,
+      "properties": {
+        "class_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Class Id"
+        },
+        "definition_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Definition Id"
+        },
+        "geometry": {
+          "additionalProperties": true,
+          "description": "bbox: x_min,y_min,x_max,y_max；polygon: points[[x,y],…]；原图像素坐标",
+          "title": "Geometry",
+          "type": "object"
+        },
+        "geometry_type": {
+          "enum": [
+            "bbox",
+            "polygon"
+          ],
+          "title": "Geometry Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "geometry_type",
+        "geometry"
+      ],
+      "title": "DatasetObject",
+      "type": "object"
+    },
+    "DatasetSample": {
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "image": {
+          "title": "Image",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "OK",
+            "NG"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "mask": {
+          "title": "Mask",
+          "type": "string"
+        },
+        "objects": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/DatasetObject"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objects"
+        },
+        "split": {
+          "enum": [
+            "train",
+            "val",
+            "calibration",
+            "test"
+          ],
+          "title": "Split",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "image",
+        "mask",
+        "label",
+        "split"
+      ],
+      "title": "DatasetSample",
+      "type": "object"
+    }
+  },
+  "$id": "urn:fac-det:algorithm-contract:1:dataset-manifest",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "``/workspace/data/manifest.json`` (``fd-manifest-v1``, the SPVD manifest).",
+  "properties": {
+    "class_names": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Class Names",
+      "type": "array"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "mask_encoding": {
+      "const": "class_id",
+      "title": "Mask Encoding",
+      "type": "string"
+    },
+    "samples": {
+      "items": {
+        "$ref": "#/$defs/DatasetSample"
+      },
+      "minItems": 1,
+      "title": "Samples",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "mask_encoding",
+    "class_names",
+    "samples"
+  ],
+  "title": "数据清单 /workspace/data/manifest.json",
+  "type": "object"
+}

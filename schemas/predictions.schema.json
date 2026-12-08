@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "PredictedObject": {
+      "additionalProperties": true,
+      "properties": {
+        "class_id": {
+          "minimum": 0,
+          "title": "Class Id",
+          "type": "integer"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "geometry": {
+          "additionalProperties": true,
+          "description": "bbox: x_min,y_min,x_max,y_max；polygon: points；mask: path（输出目录内的类别 ID 掩码）",
+          "title": "Geometry",
+          "type": "object"
+        },
+        "geometry_type": {
+          "enum": [
+            "bbox",
+            "polygon",
+            "mask"
+          ],
+          "title": "Geometry Type",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "class_id",
+        "label",
+        "confidence",
+        "geometry_type",
+        "geometry"
+      ],
+      "title": "PredictedObject",
+      "type": "object"
+    },
+    "PredictionItem": {
+      "additionalProperties": true,
+      "properties": {
+        "decision": {
+          "anyOf": [
+            {
+              "enum": [
+                "ok",
+                "ng"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision"
+        },
+        "image": {
+          "description": "任务文件 images[].id",
+          "title": "Image",
+          "type": "string"
+        },
+        "objects": {
+          "items": {
+            "$ref": "#/$defs/PredictedObject"
+          },
+          "title": "Objects",
+          "type": "array"
+        },
+        "processing_ms": {
+          "minimum": 0,
+          "title": "Processing Ms",
+          "type": "number"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        }
+      },
+      "required": [
+        "image",
+        "processing_ms"
+      ],
+      "title": "PredictionItem",
+      "type": "object"
+    }
+  },
+  "$id": "urn:fac-det:algorithm-contract:1:predictions",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/PredictionItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "items"
+  ],
+  "title": "推理结果 predictions.json",
+  "type": "object"
+}

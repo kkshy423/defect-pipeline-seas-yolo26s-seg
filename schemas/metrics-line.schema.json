@@ -1,0 +1,32 @@
+{
+  "$id": "urn:fac-det:algorithm-contract:1:metrics-line",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "One line of ``<run dir>/metrics.jsonl``.",
+  "properties": {
+    "epoch": {
+      "minimum": 1,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "event": {
+      "const": "epoch_end",
+      "title": "Event",
+      "type": "string"
+    },
+    "metrics": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Metrics",
+      "type": "object"
+    }
+  },
+  "required": [
+    "event",
+    "epoch",
+    "metrics"
+  ],
+  "title": "指标行 metrics.jsonl",
+  "type": "object"
+}

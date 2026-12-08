@@ -1,0 +1,98 @@
+{
+  "runtime_checks": {
+    "assets/models/yolo26s-seg.pt": {
+      "size": 23467933,
+      "sha256": "3da1d83e31caec96f9300eb4064f4f62882c133c7c264d63dfe61a7c197837a4"
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/model_index.json": {
+      "size": 543
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/tokenizer/merges.txt": {
+      "size": 524619
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/tokenizer/vocab.json": {
+      "size": 1059962
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/tokenizer/special_tokens_map.json": {
+      "size": 472
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/tokenizer/tokenizer_config.json": {
+      "size": 806
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/text_encoder/config.json": {
+      "size": 592
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/unet/config.json": {
+      "size": 743
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/vae/config.json": {
+      "size": 551
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/scheduler/scheduler_config.json": {
+      "size": 313
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/feature_extractor/preprocessor_config.json": {
+      "size": 342
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/text_encoder/pytorch_model.bin": {
+      "size": 492305335
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/vae/diffusion_pytorch_model.bin": {
+      "size": 334707217
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/unet/diffusion_pytorch_model.bin": {
+      "size": 3438354725
+    },
+    "assets/seas-backend/coverage_mask.py": {
+      "size": 3779,
+      "sha256": "538ba011ac7d3a2ef7efc6f4a1fdda6e5b0ced28bcc0b77f9a1f7209d0877766"
+    },
+    "assets/seas-backend/service.py": {
+      "size": 49674,
+      "sha256": "c2c9e645af85b20cf7b4b1d7f15d8f65f682f23d88e9a604335f33692fe04650"
+    },
+    "assets/seas-backend/recovery_policy.py": {
+      "size": 6782,
+      "sha256": "c9095de0692f8461cfb54adf7487a3fe46ac38be5633a2236007b68d3ad5c38a"
+    },
+    "assets/seas-backend/outer_entry.py": {
+      "size": 2039,
+      "sha256": "be629e60cf351741903bfe6fd60feeba0e82a190126bb2b191a14c962b9fdbff"
+    },
+    "assets/seas-backend/outer_runtime.py": {
+      "size": 4396,
+      "sha256": "ae09bff3e7ffb4e2cac8ff4d14fb95741de6ca9ed51bc3d8b09d7ba1e9776bd5"
+    },
+    "assets/seas-backend/coverage_preflight.py": {
+      "size": 6720,
+      "sha256": "df9d81a55481d8decdaa4d296bd5150bc30457903afe82653450562595059d66"
+    },
+    "assets/seas-reuse/assets/stable-diffusion-v1-4/asset_manifest.json": {
+      "size": 2436,
+      "sha256": "b82da255128ee70e44911c4e80d095801a5af0665b34283b90f59162655d22b9"
+    }
+  },
+  "build_inputs": {
+    "source_base_commit": "106d671806e1edec00b3081d251bbe95c00f0fda",
+    "contract_zip_sha256": "6b267517f14673c661a6126b466c701fa254277078885c7d928e4c9bef7d286d",
+    "adapter_files_sha256": {
+      "runtime/contract_io.py": "a4bbcbfd041eb1f805cb769433f27e0bc657e9dccc4daab7b1e041ba26531c7e",
+      "runtime/entrypoint.py": "2df2ada61da38409fdfd7a661e1c01de899e3c7033690954540324d37fb9e0be",
+      "runtime/seas_event.py": "0dd393ef9786466cd365cd2d386e21abf67d60b26dd9149b6c7bcc5feb796bdb",
+      "runtime/seas_yolo.py": "a794c4d38ee8ad77f59f88c9ad6748781f4e6f1e5b0a0431b8ed2946f8fcd0b5"
+    },
+    "seas": {
+      "commit": "4645d3bda982855388bfc46fd1ceebc66b48c3f7",
+      "patched_source": {
+        "datasets/seas_dataset.py": "f9be31356c003a9bf50510eee144823b35a1e6a773d63ef2c1dfbc7412d9527e",
+        "models/seas.py": "b22b27f89b8d63d110ea68078db997ad0332ac473486b4e5c6b8ec26beddd796",
+        "models/seas_mask.py": "3e77a0b64fea993469abdedd180acdcac14f24419450daa4d80cdf2351299d89",
+        "models/seas_infer.py": "870a55949bf457105269daf0abd0744b9f1350e08c5f811122d207cd91581d6a"
+      },
+      "stable_diffusion_manifest_sha256": "b82da255128ee70e44911c4e80d095801a5af0665b34283b90f59162655d22b9",
+      "environment_freeze_sha256": "6eb19fb6e4196fa8eadf8eedd47116af6a90ee0d0e020f651fda279812815cab",
+      "original_service_sha256": "6e81f0599bfa8eb0c6b048a0d69255a6a5b1ec39f02de9817f7ee4b7a53f180f",
+      "container_service_sha256": "c2c9e645af85b20cf7b4b1d7f15d8f65f682f23d88e9a604335f33692fe04650"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "ConformanceCheck": {
+      "additionalProperties": true,
+      "properties": {
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "failed",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "status"
+      ],
+      "title": "ConformanceCheck",
+      "type": "object"
+    }
+  },
+  "$id": "urn:fac-det:algorithm-contract:1:conformance-report",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "``conformance-report.json`` — what the L2 tool writes.",
+  "properties": {
+    "algorithm": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Algorithm",
+      "type": "object"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/ConformanceCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "contract_version": {
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "runner": {
+      "enum": [
+        "docker",
+        "local"
+      ],
+      "title": "Runner",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "contract_version",
+    "algorithm",
+    "runner",
+    "passed",
+    "checks"
+  ],
+  "title": "自检报告 conformance-report.json",
+  "type": "object"
+}

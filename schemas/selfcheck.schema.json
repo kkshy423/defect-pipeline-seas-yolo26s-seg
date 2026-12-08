@@ -1,0 +1,47 @@
+{
+  "$id": "urn:fac-det:algorithm-contract:1:selfcheck",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "The one JSON line ``selfcheck`` prints on stdout.",
+  "properties": {
+    "algorithm": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Algorithm",
+      "type": "object"
+    },
+    "checks": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "contract_version": {
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "device": {
+      "additionalProperties": true,
+      "title": "Device",
+      "type": "object"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "status",
+    "contract_version",
+    "algorithm"
+  ],
+  "title": "健康检查输出",
+  "type": "object"
+}
